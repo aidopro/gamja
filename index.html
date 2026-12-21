@@ -90,17 +90,20 @@
         <h3>베이직</h3>
         <div class="price">월 3,900원 <small>하루 약 130원</small></div>
         <ul><li>1명 등록</li><li>새 맞팔 카톡 알림</li></ul>
+        <a class="cta" href="#checkout" onclick="pickPlan('베이직 월 3,900원')">베이직 결제하기</a>
       </div>
       <div class="plan hot">
         <div class="tag">추천</div>
         <h3>플러스</h3>
         <div class="price">월 5,900원</div>
         <ul><li>3명 등록</li><li>새 맞팔 · 사라진 맞팔 알림</li></ul>
+        <a class="cta" href="#checkout" onclick="pickPlan('플러스 월 5,900원')">플러스 결제하기</a>
       </div>
       <div class="plan">
         <h3>플러스 6개월권</h3>
         <div class="price">29,900원</div>
         <ul><li>플러스 6개월 이용</li></ul>
+        <a class="cta" href="#checkout" onclick="pickPlan('플러스 6개월권 29,900원')">6개월권 결제하기</a>
       </div>
     </div>
     <div class="compare" style="margin-top:14px">비슷한 서비스가 <b>월 7,900원</b>인데, 감자는 <b>월 3,900원</b>부터예요. 결제는 토스페이먼츠 정기결제로 준비 중이며, 아직 실제 결제는 이뤄지지 않습니다.</div>
@@ -127,12 +130,24 @@
     </form>
   </section>
 
-  <section><h2>이용약관·개인정보·환불정책 요약</h2>
-<div class="card"><b>이용약관</b><p>감자는 썸·애인 등 등록한 한 사람의 공개 계정 새 맞팔을 알리는 서비스입니다. 팔로워+팔로잉 합계 2,000명 이하 공개 계정만 등록할 수 있으며, 비공개 계정과 대형 계정은 지원하지 않습니다. 스토킹 등 부정한 용도로 사용할 수 없습니다.</p></div>
-<div class="card"><b>개인정보처리방침</b><p>사전등록·결제에 필요한 최소 정보만 수집하며, 목적 달성 후 파기합니다. 문의: kedo0920@hanmail.net</p></div>
-<div class="card"><b>환불·해지 정책</b><p>결제 후 7일 이내 미사용 시 전액 환불, 사용 시작 후에는 일할 계산해 환불합니다. 구독 해지 시 다음 결제부터 청구되지 않습니다.</p></div></section>
+  <section id="checkout">
+    <form onsubmit="event.preventDefault();document.getElementById('paydone').style.display='block';">
+      <h2>결제</h2>
+      <p style="color:#5a5e85;font-size:14px">선택한 요금제: <b id="picked">플러스 월 5,900원</b></p>
+      <p style="color:#5a5e85;font-size:14px;margin-top:8px">월 요금제는 매월 같은 날 자동 결제되는 구독형 정보 알림 서비스입니다. 6개월권은 단건결제입니다. 언제든 해지할 수 있고, 해지하면 다음 결제일부터 청구되지 않습니다.</p>
+      <label><input type="checkbox" required style="width:auto"> 이용약관·개인정보처리방침·환불/해지 정책에 동의합니다</label>
+      <button type="submit">토스페이먼츠로 결제하기</button>
+      <div id="paydone" style="display:none;background:#fff7e6;border:1px solid #f0d48a;color:#7a5a00;border-radius:12px;padding:14px;margin-top:14px;font-size:14px;font-weight:700">토스페이먼츠 심사·계약 완료 후 결제창이 연결됩니다. 지금은 실제 결제가 이뤄지지 않으며 카드 정보를 받지 않습니다.</div>
+    </form>
+  </section>
+
+  <section><h2>이용약관·개인정보처리방침·환불/해지 정책</h2>
+<details><summary>이용약관</summary><p>감자는 이용자가 등록한 공개 SNS 계정의 새 맞팔 발생 여부를 확인해 신청한 채널로 알리는 구독형 정보 알림 서비스입니다. 비공개 계정과 팔로워+팔로잉 합계 2,000명 초과 계정은 등록할 수 없습니다. 베이직 월 3,900원, 플러스 월 5,900원, 플러스 6개월권 29,900원이며, 월 요금제는 매월 같은 날 자동 결제됩니다. 언제든 해지할 수 있고 해지하면 다음 결제일부터 청구되지 않으며, 이미 결제된 기간은 만료일까지 이용할 수 있습니다. 스토킹·괴롭힘 등 타인에게 피해를 주는 용도의 이용을 금지하며 위반 시 이용을 제한할 수 있습니다. 외부 플랫폼 정책 변경으로 수집이 중단될 수 있으며, 그 경우 남은 기간에 대해 환불 정책에 따라 처리합니다.</p></details>
+<details><summary>개인정보처리방침</summary><p>수집 항목: 등록한 SNS 계정 아이디, 알림 받을 연락처, 결제 주문 정보. 카드번호는 토스페이먼츠가 처리하며 감자는 저장하지 않습니다. 이용 목적: 새 맞팔 알림 발송, 구독 결제와 해지 처리, 고객 문의 대응. 보관 기간: 구독 해지 후 30일 이내 삭제하며, 법령상 보존 의무가 있는 거래 기록은 해당 기간 보관합니다. 삭제 방법: 등록 삭제 또는 고객 문의로 삭제 요청. 제3자 제공: 결제 처리를 위해 토스페이먼츠에 주문 정보를 전달하는 것 외에 제공하지 않습니다. 문의: kedo0920@hanmail.net</p></details>
+<details><summary>환불·해지 정책</summary><p>결제 후 7일 이내 미사용 시 전액 환불합니다. 사용 시작 후에는 남은 기간을 일할 계산해 환불합니다. 구독 해지 시 다음 결제부터 청구되지 않고, 이미 결제된 기간은 만료일까지 이용할 수 있습니다.</p></details></section>
+<script>function pickPlan(name){document.getElementById('picked').textContent=name;}</script>
 <footer>
-    Company: I Love Yeosu · CEO: Kim Eun Do · Business Registration No.: 338-27-00237<br>Mail-order Sales Registration No.: 2016-Jeonnam Yeosu-0110<br>Address: 2F, 67, Sicheong-ro, Yeosu-si, Jeollanam-do, Republic of Korea (Hak-dong, Sangjin Building)<br>Tel: +82-61-684-2244 · Email: kedo0920@hanmail.net<br>감자는 공개된 정보만 확인합니다. 인스타그램 자동 수집은 추후 업데이트로 준비 중입니다.
+    Company: I Love Yeosu · CEO: Kim Eun Do · Business Registration No.: 338-27-00237<br>Mail-order Sales Registration No.: 2016-Jeonnam Yeosu-0110<br>Address: 2F, 67, Sicheong-ro, Yeosu-si, Jeollanam-do, Republic of Korea (Hak-dong, Sangjin Building)<br>Tel: +82-61-684-2244 · Email: kedo0920@hanmail.net<br>상호: 아이러브여수 · 대표: 김은도 · 사업자등록번호: 338-27-00237 · 통신판매업 신고번호: 2016-전남여수-0110<br>주소: 전라남도 여수시 시청로 67, 2층 (학동, 상진빌딩) · 전화: 061-684-2244<br>감자는 공개된 정보만 확인합니다. 인스타그램 자동 수집은 추후 업데이트로 준비 중입니다.
   </footer>
 </div>
 </body>
